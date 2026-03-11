@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifica par ou ímpar</title>
+</head>
+<body>
+    
+    <h2>É par ou é ímpar ?</h2>
+
+    <form id="formVerificar">
+        <label>Digite o seu número</label>
+        <input type="number" id="numero" required>
+        <button type="submit">Verificar</button>
+    </form>
+
+    <p id="resultado"></p>
+
+    <script>
+        let form = document.getElementById("formVerificar");
+        let campoNumero = document.getElementById("numero"); 
+        let resultado = document.getElementById("resultado");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let numero = Number(campoNumero.value); 
+
+            if (numero % 2 === 0) { // Verifica se o resto da divisão por 2 é zero
+                resultado.textContent = "O número é par";
+                resultado.style.color = "turquoise";
+            } else {
+                resultado.textContent = "O número é ímpar";
+                resultado.style.color = "turquoise"; // Você pode mudar a cor do ímpar se quiser
+            }
+        });
+    </script>
+
+</body>
+</html>
